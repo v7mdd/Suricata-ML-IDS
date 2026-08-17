@@ -1,0 +1,15 @@
+{
+  "benign": 0,
+  "PortScan": 1,
+  "Infiltration": 2,
+  "SSH-Patator": 3,
+  "Heartbleed": 4,
+  "DDoS-LOIT": 5
+}{
+  "0": "benign",
+  "1": "PortScan",
+  "2": "Infiltration",
+  "3": "SSH-Patator",
+  "4": "Heartbleed",
+  "5": "DDoS-LOIT"
+}

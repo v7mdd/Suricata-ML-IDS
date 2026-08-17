@@ -1,0 +1,72 @@
+Total features: 70
+
+    1. alert_category_A Network Trojan was detected
+    2. alert_category_Attempted Information Leak
+    3. alert_category_Device Retrieving External IP Address Detected
+    4. alert_category_Generic Protocol Command Decode
+    5. alert_category_Misc Attack
+    6. alert_category_Misc activity
+    7. alert_category_Not Suspicious Traffic
+    8. alert_category_Possible Social Engineering Attempted
+    9. alert_category_Potential Corporate Privacy Violation
+   10. alert_category_Potentially Bad Traffic
+   11. alert_category_Successful Administrator Privilege Gain
+   12. alert_category_Unknown Traffic
+   13. alert_category_Web Application Attack
+   14. alert_category_unknown
+   15. alert_severity
+   16. app_proto_dcerpc
+   17. app_proto_dns
+   18. app_proto_failed
+   19. app_proto_ftp
+   20. app_proto_ftp-data
+   21. app_proto_http
+   22. app_proto_krb5
+   23. app_proto_ldap
+   24. app_proto_mdns
+   25. app_proto_ntp
+   26. app_proto_quic
+   27. app_proto_smb
+   28. app_proto_ssh
+   29. app_proto_tls
+   30. app_proto_unknown
+   31. app_proto_websocket
+   32. avg_pkt_size_toclient
+   33. avg_pkt_size_toserver
+   34. byte_ratio_toserver
+   35. bytes_per_ms
+   36. day_friday
+   37. day_monday
+   38. day_thursday
+   39. day_tuesday
+   40. day_wednesday
+   41. dest_port
+   42. dns_type_request
+   43. dns_type_unknown
+   44. event_type_alert
+   45. event_type_flow
+   46. flow_bytes_toclient
+   47. flow_bytes_toserver
+   48. flow_duration_ms
+   49. flow_pkts_toclient
+   50. flow_pkts_toserver
+   51. has_alert
+   52. http_length
+   53. http_method
+   54. http_status
+   55. log_bytes_toclient
+   56. log_bytes_toserver
+   57. log_total_bytes
+   58. pkt_ratio_toserver
+   59. pkts_per_ms
+   60. proto_ICMP
+   61. proto_IPv6-ICMP
+   62. proto_SCTP
+   63. proto_TCP
+   64. proto_UDP
+   65. src_port
+   66. tls_version_TLS 1.2
+   67. tls_version_TLSv1
+   68. tls_version_unknown
+   69. total_bytes
+   70. total_pkts

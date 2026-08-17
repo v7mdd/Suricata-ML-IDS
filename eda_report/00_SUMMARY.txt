@@ -1,0 +1,88 @@
+
+========================================================================
+  EDA & DATA PREPARATION - SUMMARY
+========================================================================
+
+  Input file       : all_days_features.parquet
+  Output file      : ml_ready_dataset.parquet (549.8 MB)
+
+  Original rows    :   15,831,549
+  Final rows       :   10,612,185
+  Final columns    :           72
+  Feature columns  :           70
+
+  Target columns:
+    - is_attack    : Binary (0 = benign, 1 = attack)
+    - attack_label : Multi-class (0-5)
+
+  Label map:
+{
+    "benign": 0,
+    "PortScan": 1,
+    "Infiltration": 2,
+    "SSH-Patator": 3,
+    "Heartbleed": 4,
+    "DDoS-LOIT": 5
+}
+
+  Reverse label map:
+{
+    "0": "benign",
+    "1": "PortScan",
+    "2": "Infiltration",
+    "3": "SSH-Patator",
+    "4": "Heartbleed",
+    "5": "DDoS-LOIT"
+}
+
+  Class distribution:
+    0 (benign         ) -> 10,082,001  (95.00%)
+    1 (PortScan       ) ->    220,874  ( 2.08%)
+    2 (Infiltration   ) ->    129,933  ( 1.22%)
+    3 (SSH-Patator    ) ->    121,105  ( 1.14%)
+    4 (Heartbleed     ) ->     42,433  ( 0.40%)
+    5 (DDoS-LOIT      ) ->     15,839  ( 0.15%)
+
+  Engineered features:
+    - pkt_ratio_toserver   : fraction of packets going to server
+    - byte_ratio_toserver  : fraction of bytes going to server
+    - avg_pkt_size_toserver / _toclient : average bytes per packet
+    - bytes_per_ms         : throughput (bytes / flow duration)
+    - pkts_per_ms          : packet rate
+    - total_pkts           : sum of packets both directions
+    - total_bytes          : sum of bytes both directions
+    - log_bytes_toserver / _toclient / _total : log-scaled bytes
+    - has_alert            : binary flag, did Suricata fire a rule?
+
+  Key decisions:
+    - Dropped IP addresses (non-generalisable across networks)
+    - Dropped timestamp (would cause temporal data leakage)
+    - Dropped dns_rrname (100% null)
+    - Dropped alert_signature / id (high-cardinality, rule-specific)
+    - Dropped tls_sni (domain-specific, not generalisable)
+    - Dropped alert_action (99.9% "allowed")
+    - Filtered out rows without flow data (metadata-only events)
+    - Filled NaN with 0 (indicates "no value" / "not applicable")
+    - Rebuilt is_attack from fine_label (original was incorrect)
+    - One-hot encoded low-cardinality categoricals
+    - Label-encoded high-cardinality categoricals (if any)
+    - Down-cast float64 -> float32 to reduce memory
+
+  EDA report saved to: C:\Users\Ahmed\Desktop\Suricata project\eda_report
+    01_basic_info.txt         : column types, nulls, memory
+    02_class_distribution.png : fine_label bar chart
+    03_binary_split.png       : benign vs attack pie chart
+    04_day_distribution.png   : stacked bar by day
+    05_event_types.png        : Suricata event types
+    06_protocols.png          : protocol distribution
+    07_numeric_stats.csv      : descriptive statistics
+    08_correlation.png        : feature correlation heatmap
+    09_boxplots.png           : feature distributions by attack
+    10_attack_top_ports.json  : top destination ports per attack
+    12_label_map.json         : label encoding map
+    13_final_distribution.png : final ML-ready class distribution
+    14_feature_list.txt       : all feature column names
+
+========================================================================
+  Finished: 2026-05-20 02:44:37
+========================================================================
