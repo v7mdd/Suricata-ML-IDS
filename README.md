@@ -34,8 +34,7 @@ The project is divided into three main phases:
   ```
 
 ### 4. Reporting
-- `create_docx_report.py`: Programmatically generates a comprehensive `.docx` project report combining the EDA visualizations and training metrics.
-- `Suricata_ML_Project_Report.docx`: The final generated project report containing our methodology and analysis.
+- `Suricata_ML_Project_Report.docx`: The final project report containing our methodology and analysis.
 
 ## Requirements
 - Python 3.8+
